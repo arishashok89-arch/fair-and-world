@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush & Bloom Cosmetics</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --maroon:#641d3b;
+ --deep:#351023;
+ --pink:#f3a5c4;
+ --lavender:#c9b7ed;
+ --lightlav:#f0eafa;
+ --lightpink:#fff0f5;
+ --cream:#fff9f7;
+ --text:#392532;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+.navbar{background:var(--deep);padding:13px 0}
+.brand-name{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;color:white!important}
+.brand-name span{color:var(--pink)}
+.navbar .nav-link{
+ color:white!important;
+ padding:9px 14px!important;
+ margin:3px;
+ border-radius:25px;
+ font-weight:600;
+}
+.navbar .nav-link:hover,.navbar .nav-link.active{
+ background:var(--lavender);
+ color:var(--deep)!important;
+}
+.navbar-toggler{border-color:white}
+.navbar-toggler-icon{filter:invert(1)}
+.page{display:none;min-height:70vh}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(120deg,#351023,#641d3b);
+ color:white;
+ padding:75px 0;
+ overflow:hidden;
+}
+.hero h1{font-size:clamp(40px,5vw,68px);line-height:1.12}
+.hero p{font-size:17px;line-height:1.8;color:#ffe6f0}
+.hero-collage{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ align-items:center;
+}
+.hero-collage img{
+ width:100%;
+ height:190px;
+ object-fit:contain;
+ background:white;
+ padding:12px;
+ box-shadow:0 12px 30px #0003;
+}
+.hero-collage img:nth-child(1){border-radius:50% 20% 50% 20%;height:220px}
+.hero-collage img:nth-child(2){border-radius:80px 80px 15px 15%}
+.hero-collage img:nth-child(3){border-radius:20px 70px 20px 70px}
+.hero-collage img:nth-child(4){border-radius:50%}
+.hero-collage img:nth-child(5){
+ grid-column:1/3;
+ width:70%;
+ height:150px;
+ justify-self:center;
+ border-radius:50px;
+}
+.btn-pink{
+ background:var(--pink);
+ color:var(--deep);
+ border:0;
+ border-radius:30px;
+ padding:12px 25px;
+ font-weight:700;
+}
+.btn-pink:hover{background:white;color:var(--deep)}
+.btn-maroon{
+ background:var(--maroon);
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:11px 24px;
+}
+.btn-maroon:hover{background:var(--deep);color:white}
+.section-pad{padding:70px 0}
+.soft-pink{background:var(--lightpink)}
+.soft-lavender{background:var(--lightlav)}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{color:var(--maroon);font-size:clamp(30px,4vw,43px)}
+.section-title p{color:#806777}
+.eyebrow{
+ color:#a34c75;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+.brand-card,.product-card,.info-card{
+ background:white;
+ border-radius:23px;
+ padding:20px;
+ height:100%;
+ box-shadow:0 8px 28px #641d3b12;
+ transition:.3s;
+}
+.brand-card:hover,.product-card:hover,.info-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 14px 30px #641d3b20;
+}
+.brand-card h3,.product-card h4{color:var(--maroon)}
+.brand-photo{
+ width:100%;
+ height:230px;
+ object-fit:contain;
+ padding:12px;
+ background:#fff8fb;
+ border:1px solid #f5e6ed;
+}
+.product-card .brand-photo{margin-bottom:17px}
+.product-card p{min-height:45px;color:#705e69}
+.product-card .price{font-weight:800;color:#a33d6c}
+.brand-card .brand-photo{height:280px}
+.shape-circle{border-radius:50%!important}
+.shape-oval{border-radius:50% 50% 20% 20%!important}
+.shape-arch{border-radius:120px 120px 20px 20px!important}
+.shape-wave{border-radius:30% 70% 60% 40% / 35% 30% 70% 65%!important}
+.shape-rounded{border-radius:25px 70px 25px 70px!important}
+.shape-blob{border-radius:65% 35% 30% 70% / 55% 40% 60% 45%!important}
+.gallery-img{
+ width:100%;
+ height:260px;
+ object-fit:contain;
+ padding:12px;
+ background:white;
+ box-shadow:0 8px 22px #641d3b18;
+}
+.gallery-grid .col:nth-child(5n+1) .gallery-img{border-radius:50%}
+.gallery-grid .col:nth-child(5n+2) .gallery-img{border-radius:100px 100px 20px 20px}
+.gallery-grid .col:nth-child(5n+3) .gallery-img{border-radius:25px 70px}
+.gallery-grid .col:nth-child(5n+4) .gallery-img{border-radius:50% 15% 50% 15%}
+.gallery-grid .col:nth-child(5n) .gallery-img{border-radius:20px 80px}
+.badge-brand{
+ display:inline-block;
+ background:var(--lightlav);
+ color:var(--maroon);
+ padding:7px 13px;
+ border-radius:25px;
+ font-size:12px;
+ font-weight:700;
+}
+.stat{
+ background:var(--maroon);
+ color:white;
+ padding:25px;
+ text-align:center;
+ border-radius:20px;
+ height:100%;
+}
+.stat h3{font-size:35px;color:var(--pink)}
+.table thead th{background:var(--maroon);color:white}
+.table td,.table th{padding:14px}
+.table{background:white}
+.video-frame,.map-frame{
+ width:100%;
+ border:0;
+ border-radius:24px;
+}
+.video-frame{height:380px}
+.map-frame{height:350px}
+.feature-img{
+ width:100%;
+ height:390px;
+ object-fit:contain;
+ background:white;
+ padding:15px;
+ border-radius:50% 15% 50% 15%;
+}
+.form-control,.form-select{
+ border-radius:12px;
+ padding:12px;
+ border:1px solid #e4cbd8;
+}
+.form-control:focus,.form-select:focus{
+ border-color:var(--maroon);
+ box-shadow:0 0 0 .2rem #641d3b20;
+}
+footer{background:var(--deep);color:white;padding:50px 0 20px}
+footer h4{color:var(--pink)}
+footer a{color:#f8dbe8;text-decoration:none}
+footer a:hover{color:white}
+footer hr{border-color:#ffffff40}
+@media(max-width:768px){
+ .hero{text-align:center;padding:55px 0}
+ .hero-collage{margin-top:35px}
+ .hero-collage img{height:140px}
+ .hero-collage img:nth-child(1){height:160px}
+ .hero-collage img:nth-child(5){height:120px}
+ .section-pad{padding:48px 0}
+ .video-frame{height:240px}
+ .gallery-img{height:210px}
+ footer{text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand brand-name" href="#home" onclick="showPage('home')">BLUSH <span>&</span> BLOOM</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+   <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link active" href="#home" onclick="showPage('home')">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about" onclick="showPage('about')">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="#brands" onclick="showPage('brands')">Brands</a></li>
+    <li class="nav-item"><a class="nav-link" href="#products" onclick="showPage('products')">Products</a></li>
+    <li class="nav-item"><a class="nav-link" href="#gallery" onclick="showPage('gallery')">Gallery</a></li>
+    <li class="nav-item"><a class="nav-link" href="#media" onclick="showPage('media')">Multimedia</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact" onclick="showPage('contact')">Contact</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<!-- HOME -->
+<main id="home" class="page active">
+ <section class="hero">
+  <div class="container">
+   <div class="row align-items-center g-5">
+    <div class="col-lg-6" data-aos="fade-right">
+     <span class="eyebrow text-white">Beauty • Skincare • Confidence</span>
+     <h1 class="mt-3">Your Beauty, Your Beautiful Story</h1>
+     <p class="mt-3">Explore skincare favourites from Pond's, Glow & Lovely, Minimalist, The Derma Co. and Himalaya. Find your everyday beauty essentials.</p>
+     <button class="btn btn-pink me-2" onclick="showPage('products')">Shop Products</button>
+     <button class="btn btn-outline-light rounded-pill px-4" onclick="showPage('brands')">View Brands</button>
+    </div>
+    <div class="col-lg-6" data-aos="zoom-in">
+     <div class="hero-collage">
+      <img class="brand-photo" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's Hydra Light skincare products">
+      <img class="brand-photo" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Fair and Lovely Glow and Lovely cream">
+      <img class="brand-photo" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist Niacinamide serum">
+      <img class="brand-photo" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co moisturizer">
+      <img class="brand-photo" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya face wash and cream">
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad soft-pink">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Our beauty favourites</span>
+    <h2>Five Brands, One Beauty Destination</h2>
+    <p>Explore product collections from your favourite names</p>
+   </div>
+   <div class="row g-4">
+    <div class="col-md col-6"><div class="brand-card text-center"><h4>Pond's</h4><p>Face care</p><button class="btn btn-maroon btn-sm" onclick="showPage('brands')">Explore</button></div></div>
+    <div class="col-md col-6"><div class="brand-card text-center"><h4>Glow & Lovely</h4><p>Face cream</p><button class="btn btn-maroon btn-sm" onclick="showPage('brands')">Explore</button></div></div>
+    <div class="col-md col-6"><div class="brand-card text-center"><h4>Minimalist</h4><p>Serums</p><button class="btn btn-maroon btn-sm" onclick="showPage('brands')">Explore</button></div></div>
+    <div class="col-md col-6"><div class="brand-card text-center"><h4>The Derma Co.</h4><p>Skincare</p><button class="btn btn-maroon btn-sm" onclick="showPage('brands')">Explore</button></div></div>
+    <div class="col-md col-6"><div class="brand-card text-center"><h4>Himalaya</h4><p>Herbal care</p><button class="btn btn-maroon btn-sm" onclick="showPage('brands')">Explore</button></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="container">
+   <div class="row align-items-center g-5">
+    <div class="col-lg-6" data-aos="fade-right">
+     <img class="brand-photo feature-img" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist skincare serum">
+    </div>
+    <div class="col-lg-6" data-aos="fade-left">
+     <span class="eyebrow">Your daily care</span>
+     <h2 class="display-5">A Little Self-Care Goes a Long Way</h2>
+     <p>Discover face washes, creams, serums, moisturisers and sunscreen from familiar skincare brands.</p>
+     <button class="btn btn-maroon" onclick="showPage('products')">See Product Collection</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad soft-lavender">
+  <div class="container">
+   <div class="row g-3">
+    <div class="col-md-4"><div class="stat"><h3>05</h3><p>Featured Brands</p></div></div>
+    <div class="col-md-4"><div class="stat"><h3>15+</h3><p>Product Displays</p></div></div>
+    <div class="col-md-4"><div class="stat"><h3>07</h3><p>Website Sections</p></div></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+ <section class="section-pad soft-lavender">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Our story</span>
+    <h2>About Blush & Bloom</h2>
+    <p>A colourful destination for everyday skincare lovers</p>
+   </div>
+   <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+     <img class="brand-photo feature-img" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's skincare collection">
+    </div>
+    <div class="col-lg-6">
+     <h2>Beauty Begins With Care</h2>
+     <p>Blush & Bloom is a cosmetics shop website concept featuring skincare products from popular brands.</p>
+     <p>Our website brings together Pond's, Glow & Lovely, Minimalist, The Derma Co. and Himalaya in one colourful shopping experience.</p>
+     <p>Browse product displays, discover brands and explore skincare inspiration.</p>
+     <button class="btn btn-maroon" onclick="showPage('brands')">Meet Our Brands</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title"><span class="eyebrow">Our values</span><h2>What We Love</h2></div>
+   <div class="row g-4">
+    <div class="col-md-4"><div class="info-card text-center"><h3>♡</h3><h4>Beauty For Everyone</h4><p>A welcoming place to explore skincare categories.</p></div></div>
+    <div class="col-md-4"><div class="info-card text-center"><h3>✿</h3><h4>Favourite Brands</h4><p>Discover five familiar skincare brands in one place.</p></div></div>
+    <div class="col-md-4"><div class="info-card text-center"><h3>✧</h3><h4>Easy Browsing</h4><p>Simple product displays and helpful product details.</p></div></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="page">
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Our featured labels</span>
+    <h2>Explore Our Five Brands</h2>
+    <p>Product images featuring the brand packaging</p>
+   </div>
+   <div class="row g-4">
+
+    <div class="col-lg-4 col-md-6">
+     <div class="brand-card">
+      <span class="badge-brand">FACE CARE</span>
+      <h3 class="mt-3">Pond's</h3>
+      <img class="brand-photo shape-arch" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's Hydra Light skincare collection">
+      <p class="mt-3">Explore Pond's face washes, moisturisers and skincare products.</p>
+      <a href="https://ponds.in/" target="_blank" rel="noopener" class="btn btn-maroon">Official Website</a>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="brand-card">
+      <span class="badge-brand">FACE CREAM</span>
+      <h3 class="mt-3">Fair & Lovely / Glow & Lovely</h3>
+      <img class="brand-photo shape-wave" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Fair and Lovely Glow and Lovely cream">
+      <p class="mt-3">Fair & Lovely is now known as Glow & Lovely. Explore its face cream range.</p>
+      <a href="https://www.glowandlovelycareers.in/" target="_blank" rel="noopener" class="btn btn-maroon">Explore Brand</a>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="brand-card">
+      <span class="badge-brand">SERUMS</span>
+      <h3 class="mt-3">Minimalist</h3>
+      <img class="brand-photo shape-rounded" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist Niacinamide serum">
+      <p class="mt-3">Discover Minimalist serums and ingredient-focused skincare.</p>
+      <a href="https://beminimalist.co/" target="_blank" rel="noopener" class="btn btn-maroon">Official Website</a>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="brand-card">
+      <span class="badge-brand">ACTIVE SKINCARE</span>
+      <h3 class="mt-3">The Derma Co.</h3>
+      <img class="brand-photo shape-blob" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co ceramide moisturiser">
+      <p class="mt-3">Explore face washes, serums, moisturisers and sunscreen.</p>
+      <a href="https://thedermaco.com/" target="_blank" rel="noopener" class="btn btn-maroon">Official Website</a>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="brand-card">
+      <span class="badge-brand">HERBAL SKINCARE</span>
+      <h3 class="mt-3">Himalaya</h3>
+      <img class="brand-photo shape-circle" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya aloe vera face wash and nourishing cream">
+      <p class="mt-3">Discover Himalaya herbal face washes and skin creams.</p>
+      <a href="https://himalayawellness.in/" target="_blank" rel="noopener" class="btn btn-maroon">Official Website</a>
+     </div>
+    </div>
+
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="page">
+ <section class="section-pad soft-pink">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Shop the collection</span>
+    <h2>Our Cosmetic Products</h2>
+    <p>Brand-labelled product displays</p>
+   </div>
+
+   <div class="row g-4">
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-circle" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's Hydra Light products">
+      <span class="badge-brand">POND'S</span>
+      <h4 class="mt-3">Hydra Light Collection</h4>
+      <p>Hydrating face wash, serum and moisturiser collection.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-oval" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's skincare products">
+      <span class="badge-brand">POND'S</span>
+      <h4 class="mt-3">Face Care Products</h4>
+      <p>Explore Pond's face care and daily skincare range.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-arch" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Glow and Lovely cream">
+      <span class="badge-brand">GLOW & LOVELY</span>
+      <h4 class="mt-3">Advanced Multi Vitamin Cream</h4>
+      <p>Glow & Lovely face cream product display.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-wave" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Fair and Lovely Glow and Lovely packaging">
+      <span class="badge-brand">GLOW & LOVELY</span>
+      <h4 class="mt-3">Face Cream Collection</h4>
+      <p>Explore the Glow & Lovely face cream range.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-rounded" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist Niacinamide serum">
+      <span class="badge-brand">MINIMALIST</span>
+      <h4 class="mt-3">Niacinamide Face Serum</h4>
+      <p>Minimalist serum product display.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-blob" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist serum packaging">
+      <span class="badge-brand">MINIMALIST</span>
+      <h4 class="mt-3">Serum Skincare Range</h4>
+      <p>Explore ingredient-focused serum products.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-circle" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co ceramide moisturiser">
+      <span class="badge-brand">THE DERMA CO.</span>
+      <h4 class="mt-3">Ceramide Moisturiser</h4>
+      <p>Barrier repair moisturiser product display.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-oval" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co skincare packaging">
+      <span class="badge-brand">THE DERMA CO.</span>
+      <h4 class="mt-3">Active Skincare</h4>
+      <p>Explore active-based skincare products.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+     <div class="product-card">
+      <img class="brand-photo shape-arch" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya face wash and skin cream">
+      <span class="badge-brand">HIMALAYA</span>
+      <h4 class="mt-3">Aloe Vera Face Wash</h4>
+      <p>Himalaya aloe vera face wash and skin cream display.</p>
+      <div class="price">Visit brand store</div>
+     </div>
+    </div>
+
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title"><span class="eyebrow">Product information</span><h2>Product Details Table</h2></div>
+   <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+     <thead><tr><th>Brand</th><th>Product Display</th><th>Category</th><th>Website</th></tr></thead>
+     <tbody>
+      <tr><td>Pond's</td><td>Hydra Light Collection</td><td>Face Care</td><td><a href="https://ponds.in/" target="_blank">Pond's</a></td></tr>
+      <tr><td>Glow & Lovely</td><td>Advanced Multi Vitamin Cream</td><td>Face Cream</td><td><a href="https://www.glowandlovelycareers.in/" target="_blank">Glow & Lovely</a></td></tr>
+      <tr><td>Minimalist</td><td>Niacinamide Serum</td><td>Face Serum</td><td><a href="https://beminimalist.co/" target="_blank">Minimalist</a></td></tr>
+      <tr><td>The Derma Co.</td><td>Ceramide Moisturiser</td><td>Moisturiser</td><td><a href="https://thedermaco.com/" target="_blank">The Derma Co.</a></td></tr>
+      <tr><td>Himalaya</td><td>Aloe Vera Face Wash</td><td>Face Wash</td><td><a href="https://himalayawellness.in/" target="_blank">Himalaya</a></td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad soft-lavender">
+  <div class="container">
+   <div class="section-title"><span class="eyebrow">Daily care guide</span><h2>Example Skincare Routine</h2></div>
+   <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+     <thead><tr><th>Step</th><th>Routine</th><th>Product Type</th><th>When</th></tr></thead>
+     <tbody>
+      <tr><td>01</td><td>Cleanse</td><td>Face Wash</td><td>Morning and evening</td></tr>
+      <tr><td>02</td><td>Treat</td><td>Suitable Serum</td><td>As directed on label</td></tr>
+      <tr><td>03</td><td>Moisturise</td><td>Face Moisturiser</td><td>Morning and evening</td></tr>
+      <tr><td>04</td><td>Protect</td><td>Sunscreen</td><td>Daytime</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="page">
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Product photography</span>
+    <h2>Our Brand Gallery</h2>
+    <p>Five skincare brands with different image shapes</p>
+   </div>
+   <div class="row g-4 gallery-grid">
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's Hydra Light products"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Glow and Lovely cream"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist Niacinamide serum"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co moisturiser"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya face wash and cream"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's skincare display"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Glow & Lovely" src="https://aapharmacy.com.my/cdn/shop/files/Slide3_4c2dfbd4-aae0-4e09-bc26-8610d0030ca2.jpg?v=1747361025" alt="Glow and Lovely product packaging"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist serum packaging"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="The Derma Co." src="https://www.ikonbi.com/cdn/shop/files/c4b6a0d3-8544-4f49-85ef-6b6bce9da0d2.eaf865b22eaa6a9ec5eb6e35d8d58a72.jpg?v=1763713311&width=1946" alt="The Derma Co product display"></div>
+    <div class="col-md-4 col-sm-6"><img class="gallery-img brand-photo" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya herbal skincare products"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- MULTIMEDIA -->
+<section id="media" class="page">
+ <section class="section-pad soft-lavender">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Watch and explore</span>
+    <h2>Beauty Multimedia</h2>
+    <p>Skincare videos and brand product displays</p>
+   </div>
+   <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+     <iframe class="video-frame" src="https://www.youtube.com/embed/2pLT-olgUJs" title="Skincare routine video" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="col-lg-5">
+     <h3>Discover Your Skincare Routine</h3>
+     <p>Learn about cleansing, moisturising and sun protection as part of everyday skincare.</p>
+     <p>Choose products based on your skin type and always follow the directions on the product label.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title"><span class="eyebrow">Featured products</span><h2>Brand Video Gallery</h2></div>
+   <div class="row g-4">
+    <div class="col-md-4"><img class="gallery-img brand-photo shape-circle" data-brand="Pond's" src="https://ponds.in/cdn/shop/collections/PRA_0657.jpg?v=1727781003" alt="Pond's collection"></div>
+    <div class="col-md-4"><img class="gallery-img brand-photo shape-arch" data-brand="Minimalist" src="https://m.media-amazon.com/images/I/5166sMOwu5L._SL1200_.jpg" alt="Minimalist serum"></div>
+    <div class="col-md-4"><img class="gallery-img brand-photo shape-rounded" data-brand="Himalaya" src="https://media.s-bol.com/xrNMvwym6x1E/mZ74Mjn/550x445.jpg" alt="Himalaya face wash"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+ <section class="section-pad soft-pink">
+  <div class="container">
+   <div class="section-title">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Contact Blush & Bloom</h2>
+    <p>We would love to hear from you</p>
+   </div>
+   <div class="row g-4">
+    <div class="col-lg-5">
+     <div class="info-card h-100">
+      <h3>Visit Our Shop</h3>
+      <p>Explore our cosmetics shop concept in Puducherry.</p>
+      <h5 class="mt-4">Location</h5>
+      <p>Puducherry, India</p>
+      <h5 class="mt-4">Featured Brands</h5>
+      <p>Pond's, Glow & Lovely, Minimalist, The Derma Co. and Himalaya.</p>
+      <h5 class="mt-4">Email</h5>
+      <p>hello@blushandbloom.example</p>
+     </div>
+    </div>
+    <div class="col-lg-7">
+     <div class="info-card">
+      <h3>Send a Message</h3>
+      <form id="contactForm">
+       <div class="row g-3">
+        <div class="col-md-6">
+         <label class="form-label">Your Name</label>
+         <input class="form-control" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="col-md-6">
+         <label class="form-label">Email Address</label>
+         <input class="form-control" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="col-12">
+         <label class="form-label">Select Brand</label>
+         <select class="form-select">
+          <option>Pond's</option>
+          <option>Fair & Lovely / Glow & Lovely</option>
+          <option>Minimalist</option>
+          <option>The Derma Co.</option>
+          <option>Himalaya</option>
+         </select>
+        </div>
+        <div class="col-12">
+         <label class="form-label">Message</label>
+         <textarea class="form-control" rows="5" placeholder="Write your message..." required></textarea>
+        </div>
+        <div class="col-12"><button class="btn btn-maroon" type="submit">Submit Message</button></div>
+       </div>
+      </form>
+      <p id="formMessage" class="mt-3"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="container">
+   <div class="section-title"><span class="eyebrow">Find us</span><h2>Our Location Map</h2><p>Puducherry, India</p></div>
+   <iframe class="map-frame" src="https://maps.google.com/maps?q=Puducherry%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Puducherry map"></iframe>
+  </div>
+ </section>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="row g-4">
+   <div class="col-lg-4">
+    <h4>BLUSH & BLOOM</h4>
+    <p>Your beauty destination for skincare and cosmetics.</p>
+   </div>
+   <div class="col-lg-2 col-6">
+    <h4>Quick Links</h4>
+    <p><a href="#home" onclick="showPage('home')">Home</a></p>
+    <p><a href="#about" onclick="showPage('about')">About</a></p>
+    <p><a href="#brands" onclick="showPage('brands')">Brands</a></p>
+   </div>
+   <div class="col-lg-3 col-6">
+    <h4>Explore</h4>
+    <p><a href="#products" onclick="showPage('products')">Products</a></p>
+    <p><a href="#gallery" onclick="showPage('gallery')">Gallery</a></p>
+    <p><a href="#media" onclick="showPage('media')">Multimedia</a></p>
+    <p><a href="#contact" onclick="showPage('contact')">Contact</a></p>
+   </div>
+   <div class="col-lg-3">
+    <h4>Our Brands</h4>
+    <p>Pond's</p>
+    <p>Glow & Lovely</p>
+    <p>Minimalist</p>
+    <p>The Derma Co.</p>
+    <p>Himalaya</p>
+   </div>
+  </div>
+  <hr>
+  <p class="text-center mb-0">© 2026 Blush & Bloom Cosmetics. Website design project.</p>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({duration:850,once:true});
+
+/* Separate page navigation */
+const validPages=['home','about','brands','products','gallery','media','contact'];
+
+function showPage(pageId){
+ if(!validPages.includes(pageId)) pageId='home';
+
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+
+ document.getElementById(pageId).classList.add('active');
+
+ document.querySelectorAll('.nav-link').forEach(link=>{
+  link.classList.toggle('active',link.getAttribute('href')==='#'+pageId);
+ });
+
+ if(location.hash!=='#'+pageId){
+  history.pushState({page:pageId},'', '#'+pageId);
+ }
+
+ const nav=document.getElementById('mainNav');
+ if(nav.classList.contains('show')){
+  bootstrap.Collapse.getOrCreateInstance(nav).hide();
+ }
+
+ window.scrollTo({top:0,behavior:'smooth'});
+ AOS.refreshHard();
+}
+
+function loadPageFromHash(){
+ let pageId=location.hash.replace('#','');
+ if(!validPages.includes(pageId)) pageId='home';
+
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+ document.getElementById(pageId).classList.add('active');
+
+ document.querySelectorAll('.nav-link').forEach(link=>{
+  link.classList.toggle('active',link.getAttribute('href')==='#'+pageId);
+ });
+}
+
+window.addEventListener('load',loadPageFromHash);
+window.addEventListener('popstate',loadPageFromHash);
+
+/* Image fallback: replace unavailable remote images with a branded image */
+function makeBrandPlaceholder(brand){
+ const safeBrand=String(brand || 'Beauty Product')
+  .replace(/[&<>"]/g,'');
+ const svg=`
+ <svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+  <defs>
+   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff0f5"/>
+    <stop offset="100%" stop-color="#e8def8"/>
+   </linearGradient>
+  </defs>
+  <rect width="900" height="650" fill="url(#bg)"/>
+  <rect x="330" y="125" width="240" height="360" rx="35" fill="#ffffff" stroke="#641d3b" stroke-width="7"/>
+  <rect x="375" y="75" width="150" height="65" rx="12" fill="#641d3b"/>
+  <rect x="350" y="235" width="200" height="115" rx="10" fill="#f3a5c4"/>
+  <text x="450" y="285" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#421329">${safeBrand}</text>
+  <text x="450" y="322" text-anchor="middle" font-family="Arial" font-size="18" fill="#421329">SKINCARE</text>
+  <text x="450" y="555" text-anchor="middle" font-family="Arial" font-size="32" font-weight="bold" fill="#641d3b">${safeBrand}</text>
+  <text x="450" y="595" text-anchor="middle" font-family="Arial" font-size="19" fill="#641d3b">Beauty Collection</text>
+ </svg>`;
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+document.querySelectorAll('img.brand-photo').forEach(img=>{
+ img.addEventListener('error',function(){
+  if(this.dataset.fallbackDone==='yes') return;
+  this.dataset.fallbackDone='yes';
+  this.src=makeBrandPlaceholder(this.dataset.brand || 'Beauty Product');
+ });
+});
+
+/* Demo contact form */
+document.getElementById('contactForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ document.getElementById('formMessage').textContent=
+  'Thank you! Your demo message has been received on this page.';
+ document.getElementById('formMessage').style.color='#641d3b';
+ this.reset();
+});
+</script>
+
+</body>
+</html>
+
